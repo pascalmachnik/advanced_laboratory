@@ -1,6 +1,371 @@
 \section{Analysis}
 \label{sec:analysis}
 
+\subsection{Measurement of natural background radiation}
+To reduce the noise in the data for the measured sources the background measured by the detector in the closed aluminium protective cover is subtracted from the 
+data taken for the sources. This measurement was taken from roughly 15:00 on the 09.11.2026 to 12:00 on the 11.11.2026. The detector was live for $145697 \, \unit{\second}$. The energy spectrum is displayed in 
+figure~\ref{fig:background}.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/background.pdf}
+    \caption{Background measured inside the aluminium protective cover without a source from roughly 15:00 on the 09.11.2026 to 12:00 on the 11.11.2026.}
+    \label{fig:background}
+\end{figure}
+To do so this measurement is normalised for an active measurement time of~$1$ second. This is then subtracted from the spectra used in the following parts of the analysis by multiplying it with the measurement time.
+
+
+
+
+
+\subsection{Energy calibration}
+For the energy calibration the Europium-152 source is used. The channel number is correlated to the energy of the corresponding peak in the known spectrum. For the following the peaks listed in table~\ref{tab:peaks_Eu} were used.
+The measured spectrum with the relevant peaks marked is found in figure~\ref{fig:spectrum_peaks_Eu}.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Eu_spektrum_plot.pdf}
+    \caption{Measured spectrum of the Europium-152 source with the peaks used for calibration marked.}
+    \label{fig:spectrum_peaks_Eu}
+\end{figure}
+The so gained points are plotted in figure~\ref{fig:Europium_152_fit}, fitted with a linear function of the form~\ref{eqn:linear}, with the energy~$E$ and the
+channel number~$N$. 
+\begin{equation}
+	E(N) = a \cdot N + b
+\label{eqn:linear}
+\end{equation}
+This leads to the fit parameters in~\ref{eqn:linear}, plotted with the used peaks marked in figure~\ref{fig:Europium_152_fit}.
+\begin{align}
+	a = 0.1194 \pm 5 \cdot 10^{-5} \unit{\kilo\electronvolt} \\
+	b =  -0.853 \pm 0.234 \unit{\kilo\electronvolt}
+\label{eqn:linear}
+\end{align}
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Eu_spektrum_fit.pdf}
+    \caption{Linear fit of the peaks used for energy calibration.}
+    \label{fig:Europium_152_fit}
+\end{figure}
+This leads to the formula~\ref{eqn:energy_channel_number_function} for the conversion of the channel number to an energy.
+\begin{equation}
+	E(N) = 0.1194 \pm 10^{-5} \unit{\kilo\electronvolt} N - 0.853 \pm 0.234 \unit{\kilo\electronvolt}
+\label{eqn:energy_channel_number_function}
+\end{equation}
+The individual peaks are fitted with a Gaussian of the form~\ref{eqn:gausfit}.
+\begin{equation}
+	f(x) = A\exp{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}
+\label{eqn:gausfit}
+\end{equation}
+This leads to the number of counts inside the peaks $N_{peak}$ noted in table~\ref{tab:peaks_Eu}. This result is plotted in figure~{fig:122keVplot}, with the fit parameters~\ref{eqn:fitparametersgaus}.
+\begin{align}
+	A      &= 1382\\
+	\mu    &= 1027\\
+	\sigma &= 6.38
+\label{eqn:fitparametersgaus}
+\end{align}
+
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Eu_single_peak.pdf}
+    \caption{Gaussian fit to the peak found at 121.78 \unit{\kilo\electronvolt}.}
+    \label{fig:122keVplot}
+\end{figure}
+These calculations lead to the number of counts $N_{peak}$ inside the peaks and there errors listed in table~\ref{tab:peaks_Eu}.
+
+\begin{table}
+  \centering
+  \caption{Peaks used for the calculation of the energy per channel with the photon energy $E$ and the channel $C$ they were identified at. In addition the number of counts $N_{peak}$ inside the peaks is listed.}
+  \label{tab:peaks_Eu}
+  \begin{tblr}{
+    colspec = {S[table-format=3.2] S[table-format=3.0] S[table-format=5.1] c S[table-format=3.1]},
+    row{1} = {guard, mode=math},
+    }
+    \toprule
+    E \, [\unit{\kilo\electronvolt}] & C & \SetCell[c=3]{c} N_{peak} \\
+    \midrule
+     39.91 &  342 &  2754.5 & \pm & 142.1 \\
+	 45.70 &  385 &  2767.0 & \pm & 120.8 \\
+	121.78 & 1027 & 22114.5 & \pm & 159.7 \\
+	244.70 & 2059 &  3887.2 & \pm &  76.0 \\
+	344.28 & 2888 &  8497.2 & \pm &  72.6 \\
+	411.12 & 3447 &   859.6 & \pm &  39.1 \\
+	443.96 & 3724 &  1044.5 & \pm &  38.1 \\
+	778.90 & 6530 &  1942.8 & \pm &  45.1 \\
+    \bottomrule
+  \end{tblr}
+\end{table}
+
+\subsection{Measurement of detection probability}
+For the calibration the same Europium-152 source is used. The data taken is normalised and displayed in figure~\ref{fig:Europium_152_norm}. In this the counts per second are 
+plotted against the channel number of the ADC it was counted in. 
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Eu_spektrum_plot_rate.pdf}
+    \caption{Measured normalised spectrum of the Europium-152 source.}
+    \label{fig:Europium_152_norm}
+\end{figure}
+The radius of the detector $r = 2.25 \unit{\centi\meter}$ and the total distance of the detector to the source of $d = 6.8 \unit{\centi\meter}$ leads to solid angle of $\Omega = 0.43 \unit{\steradian}$ and an corresponding relative solid angle
+of $3.4 \unit{\percent}$.The activity of the source on the day of measurement is known to be $A = 1082 \pm 16 \unit{\becquerel}$. 
+\begin{equation}
+	Q = \frac{4\pi Z}{AWt\Omega}
+\label{eqn:Vollenergienachweis}
+\end{equation}
+With this information the detection efficiency can be calculated using \ref{eqn:Vollenergienachweis} and the emission probabilities $W$ found in table \ref{tab:emissionwahrscheinlichkeit}.
+\begin{table}
+  \centering
+  \caption{Emission probabilities $W$ of Europium-152 at different photon energies $E$ \cite{Eu152-Emission}.}
+  \label{tab:emissionwahrscheinlichkeit}
+  \begin{tblr}{
+    colspec = {S[table-format=3.2] S[table-format=2.2]},
+    row{1} = {guard, mode=math},
+    }
+    \toprule
+    E \, [\unit{\kilo\electronvolt}] & W \, [\unit{\percent}] \\
+    \midrule
+	244.70 &  7.55 \\
+	344.28 & 26.58 \\
+	411.12 &  2.24 \\
+	443.96 &  3.13 \\
+	778.90 & 12.96 \\
+    \bottomrule
+  \end{tblr}
+\end{table}
+These calculations lead to the efficiency curve of the form \ref{eqn:fit_efficency_curve} displayed in figure \ref{fig:efficiency_curve}, where $Q$ is the detection efficiency and $E$ is the energy of the to be detected photon.
+This leads to the fit parameters as shown in \ref{eqn:fitparameters_eff}.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Eu_efficiency.pdf}
+    \caption{Calculated efficiency curve of the Germanium detector using the Europium-152 source.}
+    \label{fig:efficiency_curve}
+\end{figure}
+\begin{equation}
+	Q(E) = A E^B
+\label{eqn:fit_efficency_curve}
+\end{equation}
+\begin{align}
+	A &= 89 \pm 17 \\
+	B &= -1 \pm 0.03
+\label{eqn:fitparameters_eff}
+\end{align}
+
+
+
+\subsection{Measurement of a monochromatic gamma-source}
+As the monochromatic source a Cs-137 source is used. The spectrum is shown in figure~\ref{fig:monochromatic_spektrum} with the number of the channels already converted to energies.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Cs_spektrum_plot.pdf}
+    \caption{Spectrum of the measured Cs-137 source withe the channel numbers already converted to emission energies and the peak fitted with a Gaussian.}
+    \label{fig:monochromatic_spektrum}
+\end{figure}
+
+\subsubsection{Measurement of the emission peak}
+The detected peak at $E_{peak} = 661.3 \unit{\kilo\electronvolt}$, is fitted with a Gaussian of the form in equation \ref{eqn:gausfit}, displayed in figure \ref{fig:peak_Cs}
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Cs_peak_detail.pdf}
+    \caption{Peak found in the spectrum of the Cs-137 source fitted with a Gaussian and the FWHM and the tenth of the peak height marked.}
+    \label{fig:peak_Cs}
+\end{figure}
+the fit parameters listed in \ref{eqn:fitparameters_Cs_peak}. The FWHM is $E_{\sfrac{1}{2}} = 2.40 \pm 0.02 \, \unit{\kilo\electronvolt}$ and tenth of the height is reached at a width of
+$E_{\sfrac{1}{10}} = 4.37 \pm 0.04\, \unit{\kilo\electronvolt}$. The quotient of $E_{\sfrac{1}{2}}$ and $E_{\sfrac{1}{10}}$ for a Gaussian is $1.86$. With the values calculated here it comes to $1.82$ in \ref{eqn:zehnteldurchhalb},
+which is in the expected area.
+\begin{align}
+	A &= 1474 \pm 10 \\
+	\mu &= 661.329 \pm 0.007 \\
+	\sigma &= 1.02 \pm 0.009 
+\label{eqn:fitparameters_Cs_peak}
+\end{align}
+\begin{equation}
+	\frac{E_{\sfrac{1}{10}}}{E_{\sfrac{1}{2}}} = 1.82
+\label{eqn:zehnteldurchhalb}
+\end{equation}
+
+
+
+\subsubsection{Compton edge}
+The theoretical Compton edge of a Photon with the energy $E_{\gamma}$ can be calculated using equation \ref{eqn:Compton_edge}. This equation is derived by assuming an $180 \unit{\degree}$ scattering angle in equation \ref{eq:compton-energy}.
+\begin{equation}
+	E_{CE} = E_{\gamma} \left(1-\frac{1}{1 + \frac{2E_{\gamma}}{m_e}}\right)
+\label{eqn:Compton_edge}
+\end{equation}
+This leads to an expected Compton edge at $E_{CE} = 477.0 \unit{\kilo\electronvolt}$ for the calculated Photon energy of $E_{\gamma} = 661.3 \unit{\kilo\electronvolt}$.\\
+The for the Compton edge relevant part of the spectrum is plotted with the fit function in equation \ref{eqn:fit_funktion_compton} in figure \ref{fig:fitted_compton}.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Cs_Compton_fit.pdf}
+    \caption{Relevant part of the spectrum of the Cs-137 source fitted with the cross section of Compton scattering at different energies and the theoretically expected and the Compton edge gained from the fit marked.}
+    \label{fig:fitted_compton}
+\end{figure}
+
+\begin{equation}
+	f(E)=
+	\begin{cases}
+		N \cdot \left(2 + \left(\frac{E}{E_{gamma} - E}\right)^2\left(\frac{1}{\epsilon} + \frac{E_{gamma} - E}{E_{gamma}} - \frac{2(E_{gamma} - E)}{E}\right)\right) + c,
+		& 0<E<E_{edge} \\[6pt]
+		c,
+		& E\geq E_{\mathrm{edge}}
+	\end{cases}
+\label{eqn:fit_funktion_compton}
+\end{equation}
+This leads to the Compton edge being detected at $E_{CE} = 476.77$ with the fit parameters listed in \ref{eqn:fit_parameter_comptonedge} with $c$ being an additional background. This is close to the expected Compton edge for the used Photon
+energy.\\
+\begin{align}
+	N &= 7.25 \pm 0.14 \\
+	c &= 18.3 \pm 0.3 	
+\label{eqn:fit_parameter_comptonedge}
+\end{align}
+
+
+
+\subsubsection{Backscattering Peak}
+The backscattering peak for Photons of the detected energy of $E_{\gamma} = 661.3 \unit{\kilo\electronvolt}$ is calculated using equation \ref{eqn:Compton_backscattering_peak}. This leads to an expected backscattering peak at
+$E_{Back} = 184.3 \unit{\kilo\electronvolt}$.
+\begin{equation}
+	E_{Back} = \frac{E_{\gamma}}{1 + \frac{2E_{\gamma}}{m_e}}
+\label{eqn:Compton_backscattering_peak}
+\end{equation}
+
+In figure \ref{fig:backscatter_peak_fit} the data around the expected backscattering peak is plotted and fitted with a Gaussian of the form \ref{eqn:gausfit_plusconst}.
+\begin{equation}
+	f(x) = A\exp{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2} + c
+\label{eqn:gausfit_plusconst}
+\end{equation}
+This leads to the fit parameters listed in \ref{eqn:fit_parameter_gaus_backscatter} and an energy at the backscattering peak of $E_{Back} = 190.6 \pm 0.4 \unit{\kilo\electronvolt}$.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Cs_backscattering_fit_korr.pdf}
+    \caption{Relevant part of the spectrum of the Cs-137 source for the backscattering peak fitted with a Gaussian with the calculated peak energy marked.}
+    \label{fig:backscatter_peak_fit}
+\end{figure}
+\begin{align}
+	\sigma &= 7.6 \pm 0.4 \unit{\kilo\electronvolt}\\ 
+	c &= 89.6 \pm 0.8
+\label{eqn:fit_parameter_gaus_backscatter}
+\end{align}
+
+\subsubsection{Absorption probability in the Ge crystal}
+The interaction probability of a photon with an energy $E_{gamma}$ can be calculated using \ref{eq:interaction-probability} with the $\mu$ being energy dependent. For the photons emitted by the source 
+$E_{gamma} = 661.3 \unit{\kilo\electronvolt}$. In the table \cite{Germanium_Schwächung} values for $E_{gamma} = 600 \unit{\kilo\electronvolt}$ and $E_{gamma} = 800 \unit{\kilo\electronvolt}$ are found. With the assumptions of a locally linear
+behaviour interpolation leads to $\frac{\mu}{\rho} = 0.0709 \unit{\centi\meter\per\gram}$. Using equation \ref{eqn:lineare_Schwächung} the linear attenuation coefficient is $\mu = 0.3774 \unit{\per\centi\meter}$.
+\begin{equation}
+	\mu = \rho_{Ge}\frac{\mu}{\rho}
+\label{eqn:lineare_Schwächung}
+\end{equation}
+With this and the thickness of the sensor $L = 3.9$ the interaction probability is $P = 77 \unit{\percent}$. The calculated Full energy detection efficiency is $13.58 \unit{\percent}$.
+
+
+\subsection{Activity calculation}
+For the measurement of the activity of a Barium-133 source is used. Barium-133 emits Photons with the energies $E$ listed in \ref{tab:Ba133_Emission} with the probabilities $W$.
+\begin{table}
+  \centering
+  \caption{Emission probabilities $W$ of Barium-133 at different photon energies $E$ as found in literature \cite{Ba133-Emission}.}
+  \label{tab:Ba133_Emission}
+  \begin{tblr}{
+    colspec = {S[table-format=3.2] S[table-format=2.2]},
+    row{1} = {guard, mode=math},
+    }
+    \toprule
+    E \, [\unit{\kilo\electronvolt}] & W \, [\unit{\percent}] \\
+    \midrule
+	160.61 &  0.65 \\
+	276.40 &  7.16 \\
+	302.85 & 18.33 \\
+	356.02 & 62.05 \\
+	383.85 &  8.94 \\
+    \bottomrule
+  \end{tblr}
+\end{table}
+The spectrum measured for the Barium source is displayed in figure \ref{fig:Ba_gaussian_fits} corrected for the detection efficiency at different energies with the peaks already fitted with Gaussians of the form \ref{eqn:gausfit_plusconst}.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Ba_gaussian_fits.pdf}
+    \caption{Relevant part of the spectrum of the Cs-137 source for the backscattering peak fitted with a Gaussian with the calculated peak energy marked.}
+    \label{fig:Ba_gaussian_fits}
+\end{figure}
+These fits leads to the peak energies and der area listed in table \ref{tab:Ba133_Emission_fit}.
+\begin{table}
+  \centering
+  \caption{Energies of detected peaks $E$ and there areas $Z$ obtained with Gaussian fits.}
+  \label{tab:Ba133_Emission_fit}
+  \begin{tblr}{
+    colspec = {Q[c,wd=3cm] Q[c,wd=3cm]},
+    row{1} = {guard, mode=math},
+    }
+    \toprule
+    E \, [\unit{\kilo\electronvolt}] &Z \, [Counts]\\
+    \midrule
+	160.62 $\pm$ 0.23 &  3000 $\pm$ 200 \\
+	276.35 $\pm$ 0.12 &  2850 $\pm$  50 \\
+	302.80 $\pm$ 0.12 &  6330 $\pm$  70 \\
+	355.92 $\pm$ 0.11 & 17000 $\pm$ 100 \\
+	383.73 $\pm$ 0.11 &  2310 $\pm$  40 \\	
+    \bottomrule
+  \end{tblr}
+\end{table}
+The activity of the source can be calculated using formula \ref{eqn:Aktivität}, with the Area inside the peak $Z$. The activity of the source is calculated for the found peaks separately and listed with the energy of the peak 
+in table \ref{tab:Ba133_Aktivität}.
+\begin{equation}
+	A = \frac{4\pi Z}{QWt\Omega}
+\label{eqn:Aktivität}
+\end{equation}
+\begin{table}
+  \centering
+  \caption{Energies of detected peaks $E$ and the activity $A$ calculated form them.}
+  \label{tab:Ba133_Aktivität}
+  \begin{tblr}{
+    colspec = {Q[c,wd=3cm] Q[c,wd=3cm]},
+    row{1} = {guard, mode=math},
+    }
+    \toprule
+    E \, [\unit{\kilo\electronvolt}] &A \, [\unit{\becquerel}]\\
+    \midrule
+	160.62 $\pm$ 0.23 & 5200 $\pm$ 400 \\
+	276.35 $\pm$ 0.12 &  760 $\pm$  19 \\
+	302.80 $\pm$ 0.12 &  726 $\pm$  13 \\
+	355.92 $\pm$ 0.11 &  678 $\pm$   9 \\
+	383.73 $\pm$ 0.11 &  690 $\pm$  15 \\	
+    \bottomrule
+  \end{tblr}
+\end{table}
+The activity calculated for the peak at $160.62 \unit{\kilo\electronvolt}$ is disregarded as an outlier in the following. With the remaining peaks the activity of the Ba-133 source is calculated to be $702.92 \pm 6.41 \unit{\becquerel}$.
+
+\subsection{Unknown source}
+For this part of the experiment the spectrum of an unknown source was measured. The measured spectrum is displayed in \ref{fig:spectrum_unknown_spectrum} with the channels already converted to energies and the found peaks marked. The energies
+of these peaks are listed in \ref{tab:unknown_peaks}. These peaks are consisted with a mix of Uranium-238 and its decay products and Uranium-235. 
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Unknown_peaks.pdf}
+    \caption{Spectrum of the unknown source with the peaks used in the following marked and the channels converted to energies.}
+    \label{fig:spectrum_unknown_spectrum}
+\end{figure}
+\begin{table}
+  \centering
+  \caption{Energies of peaks detected $E$ in the unknown source matched with energies of gamma emissions of different nuclides \cite{LNHB_Th234,LNHB_Pb214,
+LNHB_Bi214,LNHB_Ra226,LNHB_U235}.}
+  \label{tab:unknown_peaks}
+  \begin{tblr}{
+    colspec = {S[table-format=3.2] c S[table-format=4.4]},
+    row{1} = {guard, mode=math},
+    }
+    \toprule
+    E \, [\unit{\kilo\electronvolt}] & Nuklid & Literature values \, [\unit{\kilo\electronvolt}]\\
+    \midrule
+	 63.28 & {$^{234}\mathrm{Th}$} & 63.30		\\
+	 77.14 & {$^{214}\mathrm{Pb}$} & 77.11       \\
+	 92.54 & {$^{234}\mathrm{Th}$} & 92.38/92.80 \\
+	109.38 & {$^{235}\mathrm{U}$} & 109.19      \\
+	144.14 & {$^{235}\mathrm{U}$} & 143.77      \\
+	185.82 & {$^{226}\mathrm{Ra}$} & 186.21      \\
+	242.08 & {$^{214}\mathrm{Pb}$} & 242.00      \\
+	295.10 & {$^{214}\mathrm{Pb}$} & 295.22      \\
+	351.95 & {$^{214}\mathrm{Pb}$} & 351.93      \\
+	609.33 & {$^{214}\mathrm{Bi}$} & 609.31      \\
+	665.47 & {$^{214}\mathrm{Bi}$} & 665.45      \\
+	767.82 & {$^{214}\mathrm{Bi}$} & 768.36      \\
+	\bottomrule
+  \end{tblr}
+\end{table}
+
+
 % templates
 
 %\begin{table}
