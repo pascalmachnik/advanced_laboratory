@@ -1,2 +1,97 @@
+\newpage
 \section{Diskussion}
 \label{sec:Diskussion}
+
+Die Ergebnisse werden mit den theoretischen Erwartungen aus der Auswertung
+verglichen und mögliche Abweichungen diskutiert.
+
+\subsection{BB84 ohne Decoy-Zustände}
+
+\autoref{tab:v29-vergleich-binaer} stellt die Erwartungen und Messwerte
+für die Übertragung ohne und mit Eve gegenüber ohne Decoy-Zustände. Dabei bezeichnet $S$ die
+Anzahl der nach dem Basenvergleich übernommenen Bits und $Q$ die
+Quantenbitfehlerrate.
+
+\begin{table}[H]
+  \centering
+  \caption{Vergleich der theoretisch erwarteten und gemessenen Anzahl $S$
+  übernommener Bits sowie der Quantenbitfehlerrate $Q$ ohne Decoy-Zustände.}
+  \label{tab:v29-vergleich-binaer}
+  \begin{tblr}{colspec={c c c c c}}
+    \toprule
+    Eve & $S_{\mathrm{theo}}$ & $S_{\mathrm{mess}}$
+        & $Q_{\mathrm{theo}}$ & $Q_{\mathrm{mess}}$ \\
+    \midrule
+    ohne & 26 & \vRedMatched & \qty{0}{\percent} & \qty{0}{\percent} \\
+    mit  & 26 & \vRedEveMatched & \qty{25}{\percent} & \qty{25}{\percent} \\
+    \bottomrule
+  \end{tblr}
+\end{table}
+
+Die gemessene Quantenbitfehlerrate stimmt in beiden Fällen genau mit der
+theoretischen Erwartung überein. Die Anzahl übernommener Bits entspricht
+ohne Eve dem Erwartungswert und liegt mit Eve geringfügig darunter.
+Diese Abweichung ist bei zufälliger Basenwahl und nur 52 Sendungen durch
+statistische Fluktuationen plausibel.
+
+Die Verschlüsselung der Nachricht \enquote{ATOM} ohne Eve und die
+anschließende Entschlüsselung ergeben wie erwartet wieder den Klartext.
+Damit funktioniert die Anwendung des gesiebten Schlüssels als One-Time-Pad.
+
+\subsection{BB84 mit Decoy-Zuständen}
+
+\autoref{tab:v29-vergleich-decoy} vergleicht die theoretischen Erwartungen
+mit den gemessenen Werten der Übertragung mit und ohne Eve unter Verwendung von Decoy-Zuständen. Zusätzlich zu $S$ und
+$Q$ wird der Anteil der Decoy-Zustände an den Ereignissen mit passenden Basen, $f_D$, betrachtet.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Theoretische Erwartungen und Messwerte mit Decoy-Zuständen.
+  $S$ zählt die Ereignisse mit passenden Alice-/Bob-Basen.
+  $Q$ ist die Fehlerrate nach Ausschluss der Decoys und $f_D$ ihr Anteil
+  an den Ereignissen mit passenden Basen.}
+  \label{tab:v29-vergleich-decoy}
+  \begin{tblr}{colspec={c c c c c c c}, colsep=3pt}
+    \toprule
+    Eve & $S_{\mathrm{theo}}$ & $S_{\mathrm{mess}}$
+        & $Q_{\mathrm{theo}}$ & $Q_{\mathrm{mess}}$
+        & $f_{D,\mathrm{theo}}$ & $f_{D,\mathrm{mess}}$ \\
+    \midrule
+    ohne & 26 & \vColourMatched & \qty{0}{\percent} & \qty{0}{\percent}
+         & \qty{0}{\percent} & \qty{0}{\percent} \\
+    mit & 26 & \vColourEveMatched & \qty{18.2}{\percent} & \vColourEveQber
+        & \qty{8.3}{\percent} & \vColourEveDecoyFraction \\
+    \bottomrule
+  \end{tblr}
+\end{table}
+
+Ohne Eve stimmen sowohl die Fehlerrate als auch der Decoy-Anteil mit den
+Erwartungen überein. Alice sendet keine Decoy-Zustände, sodass im idealen
+Aufbau ohne Störung auch bei passenden Basen keine Decoys auftreten sollen.
+Die gemessenen 27 passenden Basen liegen nahe dem Erwartungswert von 26.
+
+Mit Eve weichen die Fehlerrate und der Decoy-Anteil von den theoretischen
+Werten ab. Angesichts der nur 25 passenden Basen, drei gewöhnlichen Fehler
+und zwei Decoys sind statistische Fluktuationen zu erwarten. Die Werte
+erscheinen daher mit den Erwartungen vereinbar. Eine quantitative Prüfung
+könnte durch exakte 95\%-Konfidenzintervalle erfolgen, indem geprüft
+wird, ob die jeweiligen theoretischen Werte darin liegen.
+
+Bei Nr.~43 tritt trotz gleicher Basen bei Alice, Eve und Bob ein Fehler
+auf. Dies erklärt das ideale Abhörmodell nicht. Eine mögliche Ursache
+sind Fluktuationen bei der Detektion. Da die Werte manuell abgelesen und
+aufgeschrieben werden, sind außerdem Ablese-, Schreib- oder Bedienfehler
+möglich. Nach den zahlreichen Messungen könnte Ermüdung der Experimentatoren
+zu einer falschen Einstellung oder Aufzeichnung geführt haben.
+Ein solcher Fehler lässt sich anhand der Aufzeichnungen jedoch nicht
+nachweisen. Der Messwert wird deshalb beibehalten, um die Auswertung nicht
+durch einen nachträglichen Ausschluss allein aufgrund der Abweichung vom
+Modell zu verzerren.
+
+\subsection{Allgemeine Sicherheit der BB84-Methode}
+
+In beiden Verfahren steigt die Fehlerrate durch Eves Abhören gegenüber der
+Referenzmessung an. Damit zeigt der Versuch, dass der untersuchte
+Abhörangriff erkennbare Störungen der Übertragung hervorruft.
+Dies veranschaulicht das Grundprinzip des Abhörnachweises bei BB84.

@@ -43,4 +43,4 @@ clean:
 
 FORCE:
 
-.PHONY: all clean
+.PHONY: all clean preview FORCE

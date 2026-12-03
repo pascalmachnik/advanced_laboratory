@@ -1,67 +1,147 @@
 \newpage
 \section{Auswertung}
 \label{sec:Auswertung}
+\input{build/results.tex}
 
-% templates
+Im Folgenden werden die in diesem Versuch aufgenommenen Messwerte
+aufgelistet und ausgewertet sowie die theoretischen Erwartungen bestimmt.
 
-%\begin{table}
-%    \centering
-%    \caption{.}
-%    \label{tab:}
-%    \sisetup{table-format = 3.0} 
-%    \begin{tblr}{
-%        colspec = {S S S},
-%        row{1} = {guard, mode = math}
-%    }
-%        \toprule 
-%        x \mathbin{/} \unit{\milli\meter} \\
-%        \midrule
-%        %data here
-%        \bottomrule
-%    \end{tblr}
-%\end{table}
+\subsection{BB84 ohne Eve}
+\label{sec:v29-rot}
 
-%\begin{table}
-%    \centering
-%    \caption{.}
-%    \label{tab:}
-%    \resizebox{1.0\textwidth}{!}{%
-%    \begin{tblr}{
-%        colspec = {
-%            S[table-format=3.2]
-%            S[table-format=3.2]
-%            S[table-format=3.2]
-%            S[table-format=3.2]
-%            S[table-format=3.2]
-%            S[table-format=3.2]
-%        },
-%        row{1} = {guard},
-%        row{2} = {guard, mode = math}
-%    }
-%        \toprule
-%        \SetCell[c=2]{c} \textbf{Messung 1} && \SetCell[c=2]{c} \textbf{Messung 2} && \SetCell[c=2]{c} \textbf{Messung 3} & \\
-%        \cmidrule[lr]{1-2} \cmidrule[lr]{3-4} \cmidrule[lr]{5-6}
-%        U_\text{out} \mathbin{/} \unit{\volt} & f \mathbin{/} \unit{\hertz} & 
-%        U_\text{out} \mathbin{/} \unit{\volt} & f \mathbin{/} \unit{\hertz} & 
-%        U_\text{out} \mathbin{/} \unit{\milli\volt} & f \mathbin{/} \unit{\hertz} \\
-%        \midrule
-%            3.8 & 50 & 2.5 & 40 & 5 & $\mathbin{/}$ \\
-%        \bottomrule        	
-%    \end{tblr}
-%    }
-%\end{table}
+Die Messdaten der Schlüsselübertragung mit dem BB84-Verfahren sind in
+\autoref{tab:v29-rot} dargestellt. 
+Die Spalten $A$ und $B$ enthalten die
+Zustände von Alice und Bob. Zuerst steht die Basis ($+$ oder $\times$),
+danach das Bit. Beispielsweise bedeutet $\mathord{\times}1$ das Bit~1
+in der diagonalen Basis.
+Der Basenvergleich ist in der Statusspalte notiert. Bei verschiedenen
+Basen wird das Bit verworfen (--). Bei gleichen Basen wird es übernommen
+und mit $\checkmark$ für übereinstimmende Bits beziehungsweise $F$ für
+abweichende Bits gekennzeichnet.
 
-%\begin{figure}
-%    \centering
-%    \includegraphics[width =0.48\textwidth]{}
-%    \caption{.}
-%    \label{fig:}
-%\end{figure}
+\input{build/table_rot.tex}
 
-%\begin{wrapfigure}[20]{r}{0.5\textwidth}
-%    \begin{center}
-%        \includegraphics[width =0.48\textwidth]{figures/}
-%        \caption{}
-%        \label{fig:}
-%    \end{center}
-%\end{wrapfigure}
+Die Anzahl der gesendeten Bits wird mit $N$ bezeichnet, die Anzahl der
+nach dem Basenvergleich übernommenen Bits mit $S$. Bei unabhängiger und
+gleichwahrscheinlicher Wahl der beiden Basen ist deren erwartete Anzahl
+durch
+\begin{equation*}
+  \langle S\rangle=\frac{N}{2}=26\qquad\text{für }N=52
+  \label{eq:v29-sifting}
+\end{equation*}
+
+gegeben. Die Anzahl falscher Bits unter diesen $S$ Ereignissen wird mit
+$F$ bezeichnet. Daraus wird die Quantenbitfehlerrate $Q = \tfrac{F}{S}$ berechnet.
+Ohne Eve und bei idealer Justage ist die theoretische Fehlerrate 
+
+\begin{equation*}
+  Q_{\text{theo}} = \qty{0}{\percent}.
+\end{equation*}
+
+Zur Auswertung werden alle gesiebten Werte verglichen. 
+Es werden $S=\vRedMatched$ passende Basen und $F=\vRedErrors$ Fehler
+gezählt. Damit ergibt sich 
+
+\begin{equation*}
+  Q=\qty{0}{\percent}.
+\end{equation*}
+
+Der gesiebte Schlüssel lautet \texttt{\vKey}.
+Mit seinen ersten 20 Bits als One-Time-Pad wird die Nachricht \enquote{ATOM} verschlüsselt. Dazu wird die 
+Alphabet-Tabelle der Versuchsanleitung \cite{Anleitung_v29} verwendet, 
+die jedem Buchstaben einen 5-Bit-Code zuordnet.
+Für die Bitposition $i=1,\ldots,20$ bezeichnen $m_i$ das Klartextbit,
+$c_i$ das Chiffratbit und $m'_i$ das entschlüsselte Bit. Die Schlüsselbits
+von Alice und Bob heißen $k_{A,i}$ beziehungsweise $k_{B,i}$.
+Mit der XOR-Verknüpfung $\oplus$ gilt
+\begin{equation*}
+  c_i=m_i\oplus k_{A,i},\qquad
+  m'_i=c_i\oplus k_{B,i}=m_i\quad\text{für }k_{A,i}=k_{B,i}.
+  \label{eq:v29-otp}
+\end{equation*}
+\autoref{tab:v29-message} zeigt, dass Bob wieder \enquote{ATOM} erhält.
+
+\input{build/table_message.tex}
+
+\subsection{BB84 mit Eve}
+\label{sec:v29-eve-rot}
+
+In diesem Versuchsteil hört Eve die Übertragung ab. Sie misst das von
+Alice gesendete Bit in einer zufällig gewählten Basis und sendet das
+Messergebnis in derselben Basis an Bob weiter. Das Tabellenlayout von
+\autoref{tab:v29-rot} wird deshalb um eine Spalte erweitert, in der Eves
+Messbasis notiert wird. Die Messwerte sind in
+\autoref{tab:v29-eve-rot} dargestellt.
+
+\input{build/table_eve_rot.tex}
+
+Theoretisch wird erwartet, dass durch Eves Abhören bei übereinstimmenden
+Basen von Alice und Bob für die
+Quantenbitfehlerrate 
+
+\begin{equation*}
+  Q_{\mathrm{theo}} = \qty{25}{\percent}
+\end{equation*}
+
+gilt. Nach dem Basenvergleich verbleiben $S=\vRedEveMatched$ Bits.
+Davon sind $F=\vRedEveErrors$ Bits bei den Ereignissen 6, 7, 17, 22, 25
+und 33 falsch. Die Quantenbitfehlerrate $Q$ ergibt sich demnach zu
+\begin{equation*}
+  Q=\frac{\vRedEveErrors}{\vRedEveMatched}=\qty{25}{\percent}.
+\end{equation*}
+
+\subsection{BB84 ohne Eve und mit Decoy-Zuständen}
+\label{sec:v29-zweifarbig}
+
+In diesem Versuchsteil werden rotes und grünes Licht zur Übertragung
+verwendet. Die Codierung umfasst Trit-Zustände mit den Werten 0, 1 und 2
+sowie Decoy-Zustände. Die Notation in den Spalten für Alice und Bob wird
+daher um die Farbe ergänzt. Dabei stehen $r$ für rotes und $g$ für grünes
+Licht. Die Zuordnung der Codierungen zu den jeweiligen Zuständen ist in
+\autoref{tab:v29-kodierung} angegeben. Die Messwerte sind in
+\autoref{tab:v29-zweifarbig} dargestellt.
+
+\input{build/table_zweifarbig.tex}
+
+Unter den $S$ Ereignissen mit passenden Basen werden die Anzahl $D$ der
+Decoys und die Anzahl $F$ der Fehler zwischen gültigen Trits getrennt
+gezählt. Für die Fehlerrate $Q$ und dem Decoy-Anteil $f_D$ gilt daher 
+\begin{equation*}
+  Q=\frac{F}{S-D},\qquad f_D=\frac{D}{S}.
+\end{equation*}
+
+Ohne Eve werden im idealen Aufbau weder Fehler noch Decoys erwartet.
+Gemessen werden $S=\vColourMatched$ passende Basen, kein Fehler und kein
+Decoy. Die Fehlerrate $Q$ und der Decoy-Anteil betragen jeweils $\qty{0}{\percent}$.
+
+\subsection{BB84 mit Eve und mit Decoy-Zuständen}
+\label{sec:v29-eve-zweifarbig}
+
+Auch in diesem Versuchsteil hört Eve die Übertragung ab. Daher wird
+\autoref{tab:v29-zweifarbig} um die Spalte $E$ erweitert, in der Eves
+Messbasis notiert wird. Die Messergebnisse sind in
+\autoref{tab:v29-eve-zweifarbig} dargestellt.
+
+\input{build/table_eve_zweifarbig.tex}
+
+Bei gleichverteilten Trits und einem idealen Abhörangriff werden für die
+theoretische Fehlerrate $Q_{\mathrm{theo}}$ und den theoretischen
+Decoy-Anteil $f_{D,\mathrm{theo}}$ die Werte
+\begin{equation*}
+  Q_{\mathrm{theo}}\approx\qty{18.2}{\percent},\qquad
+  f_{D,\mathrm{theo}}\approx\qty{8.3}{\percent}
+  \label{eq:v29-ternary-expectation}
+\end{equation*}
+erwartet.
+
+Gemessen werden $S=\vColourEveMatched$ Ereignisse mit passenden Basen,
+$F=\vColourEveErrors$ gewöhnliche Fehler und $D=\vColourEveDecoys$
+Decoy-Zustände. Nach \autoref{eq:v29-decoys} ergeben sich die gemessene
+Fehlerrate $Q$ und der Decoy-Anteil $f_D$ zu
+\begin{equation*}
+  Q=\frac{\vColourEveErrors}{\vColourEveMatched-\vColourEveDecoys}
+    =\vColourEveQber,\qquad
+  f_D=\frac{\vColourEveDecoys}{\vColourEveMatched}
+    =\vColourEveDecoyFraction.
+\end{equation*}
