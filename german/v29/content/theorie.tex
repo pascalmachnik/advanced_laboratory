@@ -101,18 +101,18 @@ Basis von Alice gezogen werden. In den Tabellen \ref{tab:Messung_Alice_Eve_Polar
     \label{tab:Messung_Alice_Eve_Polarisation}
 \end{table}
 Diese Kombinationen führen dazu, dass Eve in der Basis sendet, in der sie gemessen hat, da sonst ihre gewonnen Information verloren gehen könnte. Für die Messung von Eves Photon durch Bob gelten die selben zusammenhänge wie zuvor bei
-Alice und Eve. Dies führt dazu, dass Eve, nach öffentlichem Abgleich der Basen zwischen Alice und Bob, $75\unit{\percent}$ des generierten geheimen Schlüssels kennen würde. Durch Verwendung einer ausreichend langen Schlüsselsequenz pro Zeichen
-könnte trotzdem erreicht werden, dass die Nachricht relativ sicher bleibt, aber die informationstheoretische perfekte Sicherheit eines One-Time-Pad ginge verloren. Außerdem würde je länger die Schlüsselsequenzen gewählt wird das
-Verfahren deutlich langsamer werden.\\
+Alice und Eve. Dies führt dazu, dass Eve, nach öffentlichem Abgleich der Basen zwischen Alice und Bob, $50\unit{\percent}$ des generierten geheimen Schlüssels kennen würde und weitere $25\unit{\percent}$ raten könnte. Durch Verwendung
+einer ausreichend langen Schlüsselsequenz pro Zeichen könnte trotzdem erreicht werden, dass die Nachricht relativ sicher bleibt, aber die informationstheoretische perfekte Sicherheit eines One-Time-Pad ginge verloren. Außerdem würde je länger
+die Schlüsselsequenzen gewählt wird das Verfahren deutlich langsamer werden.\\
 Um einen Abhörversuch von Eve erkennen zu können, vergleichen Alice und Bob einen Teil ihrer nach dem Abgleich der Basen übrig gebliebenen Bits über einen öffentlichen Kanal. Stimmen die Bits nicht überein, deutet dies auf Störungen während der
-Übertragung hin und ist damit ein Indiz für einen Abhörversuch, die Zahl dieser Bits ist $N_{Fehler}$. Die für diesen Vergleich verwendeten Bits $N_{Vergleich}$ werden nicht im Schlüssel verwendet. Der Anteil der Fehlerhaften Bits ist dabei 
+Übertragung hin und ist damit ein Indiz für einen Abhörversuch, die Zahl dieser Bits ist $F$. Die für diesen Vergleich verwendeten Bits $S$ werden nicht im Schlüssel verwendet. Der Anteil der Fehlerhaften Bits ist dabei 
 die Quantum Bit Error Rate (QBER). Diese ist definiert über Gleichung \ref{eqn:QBER}.\\
 \begin{equation}
-	QBER = \frac{N_{Fehler}}{N_{Vergleich}}
+	QBER = \frac{F}{S}
 \label{eqn:QBER}
 \end{equation}
-Im idealen Fall ohne Angreifer ist $QBER = 0$. Bei einem Angriff durch Eve ist $QBER = 0.25$ zu erwarten, da Eve in $50 \unit{\percent}$ der Fällen die selbe Basis wählt wie Alice und Bob ebenfalls in $50 \unit{\percent}$ der Fällen die selbe 
-Basis wie Alice wählt. Wenn QBER erheblich größer als null ist, ist dies ein Hinweis auf einen Angreifer oder eine signifikante Störung in der Leitung.
+Im idealen Fall ohne Angreifer ist $QBER = 0$. Bei einem Angriff durch Eve ist $QBER = 0.25$ zu erwarten, da Eve in $50 \unit{\percent}$ der Fällen die selbe Basis wählt wie Alice und Bob würde in $50 \unit{\percent}$ dieser Fällen das richtige 
+Bit messen. Wenn QBER erheblich größer als null ist, ist dies ein Hinweis auf einen Angreifer oder eine signifikante Störung in der Leitung.
 ~\\
 In realen Umsetzungen ist eine perfekte Einphotonenquelle schwer umzusetzen, weshalb Quellen verwendet werden, welche nur wenige Photonen senden. Typischer weise wird eine schwache kohärente Lichtquellen verwendet. Diese senden Poissonverteilte
 Zahlen an Photonen aus. Damit besteht die Chance mehrere Photonen auszusenden. Wenn eine Quelle verwendet wird, die potenziell mehrere Photonen pro Puls ermöglicht, ist der beschriebene Angriff mit einem Strahlteiler möglich. Um dieses Risiko

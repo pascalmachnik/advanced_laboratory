@@ -2,11 +2,11 @@
 \label{sec:Aufbau}
 Der verwendete Aufbau besteht aus drei Elementen, dem Sender Alice, dem Empfänger Bob und dem potenziellen Angreifer Eve. \\
 ~\\
-Der Aufbau für Alice besteht aus zwei Lasern verschiedener Wellenlängen die je auf einen einstellbaren Polarisationsfilter gerichtet sind. Hinter diesen Polfiltern treffen die Strahlen im $90 \unit{\degree}$ zueinander auf einen Polarisierenden
+Der Aufbau für Alice besteht aus zwei Lasern verschiedener Wellenlängen die je auf einen einstellbare Halbwellenplatte gerichtet sind. Hinter diese Halbwellenplatte treffen die Strahlen im $90 \unit{\degree}$ zueinander auf einen Polarisierenden
 Strahlteilerwürfe. Dieser wird genutzt um die beiden Laser Strahlen auf einen identischen Strahlengang zu bringen.\\
 Die verwendeten Laser haben zwei Modi, einen Justagemodus in dem der Laser einen konstanten Strahl erzeugt um die Ausrichtung zu ermöglichen und einen Pulsmodus in dem durch einen Knopfdruck ein kurzer Laserpuls ausgesendet werden kann.\\
 
-Der Aufbau für Bob besteht aus einem Polarisationsfilter und einen in Strahlrichtung dahinterliegenden Polarisierenden Strahlteilerwürfe auf die der eingehende Laserstrahl treffen soll. Auf der dem eingehenden Strahl gegenüberliegenden Seite
+Der Aufbau für Bob besteht aus einer Halbwellenplatte und einen in Strahlrichtung dahinterliegenden Polarisierenden Strahlteilerwürfe auf die der eingehende Laserstrahl treffen soll. Auf der dem eingehenden Strahl gegenüberliegenden Seite
 des Strahlteilerwürfels und in einem $90 \unit{\degree}$ Winkel dazu sind Photodioden positioniert. Diese Photodioden verfügen über eine LED die aufleuchtet, wenn sie von einem Laserpuls ausreichender Intensität getroffen werden. \\
 
 Der Aufbau für Eve besteht aus einer Kombination des Aufbaus von Bob auf einer Seite die auf den von Alice ausgesendeten Strahl ausgerichtet wird und des Aufbaus von Alice der auf den Aufbau von Bob ausgerichtet wird.\\
@@ -27,6 +27,15 @@ Diese beiden möglichen Konstellationen sind in Abbildung \ref{fig:Alice_Bob_Eve
 
 \section{Durchführung}
 \label{sec:Durchführung}
+In diesem Versuch werden statt einer schwachen kohärenten Lichtquelle zwei Laser mit verschiedenen Wellenlängen verwendet um die verschiedenen Intensitäten nachzustellen. Dabei werden die möglichen Kombinationen aus Basen, Lasern und Bits
+wie in Tabelle \ref{fig:Kodierung_zwei_Laser} verwendet. 
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{content/Kodierung_zwei_Laser.png}
+  \caption{Verschlüsselungstabelle für das BB84 Protokoll bei der Verwendung von zwei Lasern und Decoyzuständen \cite{v29_Anleitung}.}
+  \label{fig:Kodierung_zwei_Laser}
+\end{figure}
+
 
 \subsection{Schlüsselgeneration ohne Abhörversuch}
 Im ersten Schritt wird die Schlüsselgeneration ohne einen Abhörversuch durchgeführt, ohne das Eve Element. Dazu wird der rote Laser von Alice, mithilfe des Justagemodus, so ausgerichtet, dass die Detektoren von Bob getroffen werden. Anschließend
@@ -46,11 +55,11 @@ verglichen und nur die Stellen mit gleicher Basis werden weiter verwendet.
 
 \subsection{Schlüsselgeneration mit Abhörversuch}
 Für diesen Versuchsteil wird das Eve Element zwischen Alice und Bob gesetzt. Zunächst wird der rote Laser von Alice auf die Photodioden von Eve und der rote Laser von Eve auf die Photodioden von Bob ausgerichtet. Zwischen Alice und Eve findet
-der selbe Prozess wie im Abschnitt zum Verfahren ohne einen Abhörversuch und ohne Decoys. Eve stellt anschließend ihren Polfilter auf die selbe Basis ein in der sie zuvor den Puls von Alice gemessen hat ein und sendet das Bit aus, was sie
+der selbe Prozess wie im Abschnitt zum Verfahren ohne einen Abhörversuch und ohne Decoys. Eve stellt anschließend ihreHalbwellenplatte auf die selbe Basis ein in der sie zuvor den Puls von Alice gemessen hat ein und sendet das Bit aus, was sie
 zuvor gemessen hat. Bob misst diesen Puls von Eve. Es werden für jede Schlüsselstelle die Basen von Alice, Eve und Bob sowie das Bit was Alice ursprünglich ausgesendet hat und das Bit was Bob gemessen hat. Dieser Prozess wird ebenfalls $52$
 mal wiederholt. Anschließend werden auch hier die Basen von Alice und Bob verglichen. Anschließend wird der QBER berechnet.
 
 
-\subsection{Schlüsselgeneration ohne Abhörversuch und Decoys}
+\subsection{Schlüsselgeneration mit Abhörversuch und Decoys}
 Im letzten Versuchsteil befindet sich das Eve Element weiterhin zwischen Alice und Bob. Es werden zusätzlich die grünen Laser von Alice und Eve auf die Photodioden von Eve bzw. Bob ausgerichtet. Es werden erneut Basen für Alice, Bob und Eve
 generiert. Zusätzlich wird für Alice ein Bitwert und eine Laserfarbe generiert. Die Ergebnisse werden wie zuvor dokumentiert und gefiltert. Auch hier wird der QBER berechnet.
