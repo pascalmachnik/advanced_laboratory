@@ -5,72 +5,81 @@ Im Folgenden werden die theoretischen Grundlagen des Versuchs beschrieben.
 \subsection{Idee der Quantenkryptografie}
 Die Quantenkryptografie ist ein Verfahren zur sicheren Übertragung von Informationen. Die Sicherheit basiert hierbei im Gegensatz zu konventionellen Verschlüsselungsverfahren nicht auf der Lösung mathematischer Probleme, sondern auf
 quantenmechanischen Effekten. Besonders relevant ist die Möglichkeit, mithilfe der Quanten-Schlüsselverteilung (Quantum Key Distribution, QKD) einen gemeinsamen geheimen Schlüssel mit einem räumlich getrennten Kommunikationspartner zu erzeugen.
-Eine mit diesem Schlüssel verschlüsselte Nachricht kann anschließend über einen gewöhnlichen Kommunikationskanal übertragen werden. Diese Möglichkeit der Schlüsselerzeugung macht ein nutzen der Schlüssel als One-Time-Pad deutlich praktikabler,
-welche informationstheoretisch sicher sind.
+Eine mit diesem Schlüssel verschlüsselte Nachricht kann anschließend über einen gewöhnlichen Kommunikationskanal übertragen werden. Diese Möglichkeit der Schlüsselerzeugung macht die Nutzung der Schlüssel als informationstheoretisch sichere One-Time-Pads deutlich praktikabler.
 
 \subsection{No-Cloning-Theorem}
-Das Zentrale Element für die Sicherheit der Quantenkryptografie ist das No-Cloning-Theorem. Dieses besagt, dass ein unbekannter Quantenzustand nicht identisch auf ein zweites System übertragen werden kann. Wenn es möglich wäre einen Zustand 
-zu Kopieren, müsste es einen Operator $U$ geben mit dem ein beliebiger Quantenzustand $\ket{\psi}$ in den Anfangszustand $\ket{0}$ übertragen werden kann \ref{eqn:Cloning} und selbst erhalten bleibt. 
+Das zentrale Element für die Sicherheit der Quantenkryptografie ist das No-Cloning-Theorem. Dieses besagt, dass ein beliebiger unbekannter Quantenzustand nicht kopiert werden kann. Wenn es möglich wäre, einen Zustand
+zu kopieren, müsste es einen unitären Operator $U$ geben, mit dem ein beliebiger Quantenzustand $\ket{\psi}$ auf ein zweites System im Anfangszustand $\ket{0}$ übertragen werden kann und selbst erhalten bleibt. Gleichung \ref{eqn:Cloning} drückt
+den Kopierprozess mathematisch aus:
 \begin{equation}
-	U\ket{\psi} \otimes U\ket{0} = U\ket{\psi} \otimes U\ket{\psi}
+	U\bigl(\ket{\psi} \otimes \ket{0}\bigr) = \ket{\psi} \otimes \ket{\psi}.
 \label{eqn:Cloning}
 \end{equation}
-Durch die Linearität ist dies aber ausgeschlossen. Das kann Beispielweise durch die Superposition zweier Zustände, wie in \ref{eqn:Superposition}, gezeigt werden.
+
+Durch die Linearität des unitären Operators ist ein solcher Kopierer aber ausgeschlossen. Das kann durch die Superposition zweier orthonormaler Zustände,
+die der angenommene Kopierer beide perfekt kopiert, gezeigt werden. Gleichung \ref{eqn:Superposition} beschreibt einen Superpositionszustand $\ket{\psi}$, der aus den Zuständen $\ket{\phi}$ und $\ket{\chi}$ besteht:
+
 \begin{equation}
 	\ket{\psi} = \alpha\ket{\phi} + \beta\ket{\chi}
 \label{eqn:Superposition}
 \end{equation}
-Das einsetzen in die Gleichung \ref{eqn:Cloning} führt zu \ref{eqn:Superposition_Clonen}.
+
+Das Einsetzen des Superpositionszustands in Gleichung \ref{eqn:Cloning} führt zu Gleichung \ref{eqn:Superposition_Clonen}:
 \begin{equation}
 	U(\left(\alpha\ket{\phi} + \beta\ket{\chi}\right) \otimes \ket{0}) = \alpha\ket{\phi} \otimes \ket{\phi} + \beta\ket{\chi} \otimes \ket{\chi}
 \label{eqn:Superposition_Clonen}
 \end{equation}
-Da eine perfekte Abbildung wie in Gleichung \ref{eqn:perfekte_Abbildung} aussehen müsste.
+Eine perfekte Abbildung des Superpositionszustands auf den kopierten Zustand würde aber zu Gleichung \ref{eqn:perfekte_Abbildung} führen:
 \begin{equation}
-	U\left(\alpha\ket{\phi} + \beta\ket{\chi}\right) \overset{Annahme}{=} {\alpha}^2 \ket{\phi} \otimes \ket{\phi} + \alpha \beta \ket{\phi} \otimes \ket{\chi} + \alpha \beta \ket{\chi} \otimes \ket{\phi} + {\beta}^2 \ket{\chi} \otimes \ket{\chi}
+	\begin{aligned}
+    U\bigl[(\alpha\ket{\phi} + \beta\ket{\chi}) \otimes \ket{0}\bigr]
+    &\overset{\text{Annahme}}{=} \ket{\psi} \otimes \ket{\psi}\\
+    &= \alpha^2 \ket{\phi} \otimes \ket{\phi}
+       + \alpha\beta \ket{\phi} \otimes \ket{\chi}\\
+    &\quad + \alpha\beta \ket{\chi} \otimes \ket{\phi}
+       + \beta^2 \ket{\chi} \otimes \ket{\chi}
+  \end{aligned}
 \label{eqn:perfekte_Abbildung}
 \end{equation}
 Es ist offensichtlich, dass Gleichung \ref{eqn:Superposition_Clonen} und Gleichung \ref{eqn:perfekte_Abbildung} nicht allgemein übereinstimmen. Daraus folgt, dass das No-Cloning-Theorem gelten muss.\\
-Dies wird hier durch die Polarisation von Photonen genutzt, die damit nicht ohne Kenntnis der Polarisation, reproduziert werden können.
+Dies wird hier durch die Polarisation von Photonen genutzt, deren unbekannte Polarisationszustände damit nicht perfekt kopiert werden können.
 
-
-
-
-
-
-\subsection{BB84 Protokoll}
-Das BB84 Protokoll ist ein Verfahren zum generieren und austauschen privater Schlüssel. Hierzu werden einzelne Photonen, die die zu übermittelnden Informationen 
-tragen, durch einen Lichtleiter übertragen. Diese Photonen können vom Absender, im folgenden Alice genannt, polarisiert werden. Diese polarisierten Photonen treffen
-auf Polarisationsfilter des Empfänger, im folgenden Bob genannt, und können diese abhängig von ihrer Polarisation mit einer gewissen Wahrscheinlichkeit durchlaufen. 
+\subsection{BB84-Protokoll}
+Das BB84-Protokoll ist ein Verfahren zum Generieren und Austauschen privater Schlüssel. Hierbei werden zufällig generierte Bits
+durch die Polarisation von Photonen übertragen. Die Polarisation wird dabei zufällig in einer von zwei Basen gewählt bzw. gemessen.
+Im Folgenden wird der Ablauf des Protokolls erläutert, wobei die Absenderin Alice und der Empfänger Bob genannt werden.
+Außerdem wird eine Angreiferin Eve betrachtet, die versucht, die Kommunikation zwischen Alice und Bob abzuhören.
 
 \subsubsection{Ablauf ohne Angreifer}
-Um dies zu nutzen wird das Photon von Alice wie in Tabelle \ref{fig:BB84_encoding} dargestellt abhängig von dem zu übertragenen Bit und der gewählten Basis polarisiert.
+Um BB84 zu nutzen, wird das Photon von Alice wie in Tabelle \ref{fig:BB84_encoding} dargestellt abhängig von dem zu übertragenen
+Bit und der gewählten Basis polarisiert.
 \begin{figure}
   \centering
   \includegraphics[width=0.4\textwidth]{content/BB84_Verschlüsselungstabelle.png}
-  \caption{Verschlüsselungstabelle des Senders beim BB84 Protokoll \cite{v29_Anleitung}.}
+  \caption{Verschlüsselungstabelle der Senderin beim BB84-Protokoll \cite{v29_Anleitung}.}
   \label{fig:BB84_encoding}
 \end{figure}
-Hierbei wird die Basis und das zu übertragene Bit zufällig gewählt und von Alice gespeichert. Dazu ist es besonders relevant wirklich zufällige Wahlen zu gewährleisten
-um eine Angreifbarkeit auch bei großen Datenmengen auszuschließen.\\
-Das so polarisierte Photon trifft auf den Polarisationsfilter von Bob. Dieser wird vor der Sendung ebenfalls zufällig auf eine Basis (+ oder x) eingestellt. Dies führt
-im Photosensor von Bob bei durchtritt des Photons durch den Polarisationsfilter zu einem Signal, was mit der Basis in der es gemessen wurde als $1$ gespeichert wird,
-oder wenn das Photon den Filter nicht durchtritt wird die Basis in der gemessen wurde und das Bit als $0$ gespeichert.\\
-Die Photonen von Alice verwendeten Photonen,werden durch eine Einphotonenquelle ausgesendet, damit ein Angreifer Eve nicht mit einem Strahlteiler die selbe Messung
-durchführen kann wie Bob.\\
-So wird bei Alice und Bob eine gleichlange Liste an Basen und Bits generiert. Die Basen können ohne die Sicherheit der Verschlüsselung zu gefährden über einen 
-öffentlichen Kanal abgeglichen werden. Dabei werden die Messungen bei denen Alice und Bob die selbe Basis verwendet haben ausgewählt um als Schlüssel verwendet zu
-werden. Bei den Messungen mit gleicher Basis ist sichergestellt, dass Alice und Bob das selbe Bit gemessen haben. Die übrigen Messung werden verworfen.
+Die zwei Basen sind um $45\unit{\degree}$ zueinander gedreht. Die Basis $+$ besteht aus den Polarisationen $0\unit{\degree}$ und $90\unit{\degree}$, die Basis $\times$
+aus den Polarisationen $-45\unit{\degree}$ und $45\unit{\degree}$.
+Zur Schlüsselgenerierung werden die Basis und das zu übertragene Bit zufällig gewählt und von Alice gespeichert.\\
+Das von Alice gesendete Photon wird von Bob empfangen, welcher unabhängig von Alice eine zufällige Basis zur Messung wählt.
+Bob erhält dabei einen Bitwert $0$ oder $1$ und speichert diesen zusammen mit der gewählten Basis. Stimmen die Basen überein, erhält Bob im idealen, ungestörten Fall
+den von Alice gesendeten Bitwert. Bei unterschiedlichen Basen sind beide Bitwerte gleich wahrscheinlich.\\
+Im idealen BB84-Protokoll werden die Photonen durch eine Einphotonenquelle ausgesendet, sodass Eve nicht aus einem Mehrphotonenpuls ein Photon abzweigen kann,
+während ein weiteres mit derselben Codierung Bob erreicht.\\
+So wird bei Alice und Bob eine Liste an Basen und Bits generiert. Falls Photonen nicht registriert werden, werden die entsprechenden Übertragungen verworfen.
+Die Basen können, ohne die Sicherheit der Verschlüsselung zu gefährden, über einen öffentlichen, authentifizierten Kanal abgeglichen werden, ohne dabei die Bitwerte offenzulegen.
+Dabei werden die Messungen, bei denen Alice und Bob dieselbe Basis verwendet haben, ausgewählt, um den gesiebten Schlüssel zu bilden.
+Bei den Messungen mit gleicher Basis ist im idealen, ungestörten Fall sichergestellt, dass Alice und Bob dasselbe Bit erhalten haben. Die übrigen Messungen werden verworfen.
 
-\subsubsection{Ablauf mit Angreifer Eve}
-Wenn ein Angreifer Eve versucht die Erzeugung des Schlüssels zwischen Alice und Bob abzuhören um den selben Schlüssel zu generieren muss dieser die Polarisation des 
-gesendeten Photons messen. Dazu muss Eve ebenfalls eine Basis für ihre Messung wählen. Im Falle des Austausches mehrerer Photonen könnte Eve einen Strahlteiler nutzen 
-um die Polarisation zu messen ohne die übrigen Photonen zu beeinflussen. Um dies zu verhindern wird wenn möglich eine Einphotonenquelle verwendet. Wenn ein von dieser 
-Ausgesendetes Photon auf einen Strahlteiler trifft, kann es nur von Bob oder Eve gemessen werden. Wenn das Photon Bob erreicht kann der Prozess wie zuvor beschrieben ohne Angreifer ablaufen. \\
-Wenn das Photon bei Photon aber von Eve abgefangen wird, erreicht es Bob nicht. Bob misst also nichts wenn Eve nicht wieder ein Photon aussendet. Das würde nicht das mitlesen der Kommunikation zu ermöglichen, sondern würde sie verhindern.
-Um weiterhin die Kommunikation zwischen Bob und Eve aufrecht zu erhalten muss Eve nach ihrer Messung, die abläuft wie die für Bob im vorangegangenen Abschnitt beschriebene Messung, wieder ein Photon aussenden. Dabei kann Eve sich nur auf ihre
-eigene Messung verlassen. Diese Messung bringt nur die Information der eigenen gewählten Basis und ob das Photon den Polarisationsfilter durchquert hat, Bit $1$, oder nicht Bit $0$. Daraus kann nur eingeschränkt eine Schlussfolgerung auf die
-Basis von Alice gezogen werden. In den Tabellen \ref{tab:Messung_Alice_Eve_Polarisation} ist die zu erwartende Messung von Eve für die Kombinationen der Einstellungen der Polarisationsfilter dargestellt. 
+\subsubsection{Ablauf mit Angreiferin Eve}
+\label{sec:v29-theorie-eve}
+Wenn eine Angreiferin Eve versucht, die Erzeugung des Schlüssels zwischen Alice und Bob abzuhören, kann sie die gesendeten Photonen abfangen, messen und durch neu präparierte Photonen ersetzen.
+Dieses Vorgehen wird als Intercept-Resend-Angriff bezeichnet. Wegen des No-Cloning-Theorems kann Eve die unbekannten Polarisationszustände nicht einfach perfekt kopieren und die Originale unverändert an Bob weitergeben.
+Stattdessen misst sie bei diesem Angriff jedes abgefangene Photon und sendet anschließend ein neues Photon mit dem gemessenen Bitwert in der von ihr verwendeten Basis an Bob.\\
+Da Eve die Basis von Alice nicht kennt, wählt sie zufällig eine der beiden BB84-Basen. Bei gleicher Basis erhält sie im idealen Fall den richtigen Bitwert.
+Bei unterschiedlicher Basis ist ihr Ergebnis zufällig. Sendet sie diesen Zustand an Bob weiter, kann dadurch auch bei übereinstimmenden Basen von Alice und Bob ein falscher Bitwert entstehen.
+In den Tabellen \ref{tab:Messung_Alice_Eve_Polarisation} sind die zu erwartenden Bitwerte für die verschiedenen Polarisationen von Alice und Messbasen von Eve dargestellt.
 \begin{table}[htbp]
     \centering
 
@@ -100,30 +109,33 @@ Basis von Alice gezogen werden. In den Tabellen \ref{tab:Messung_Alice_Eve_Polar
 	\caption{Messergebnisse von Eve für unterschiedliche Polarisationsbasen.}
     \label{tab:Messung_Alice_Eve_Polarisation}
 \end{table}
-Diese Kombinationen führen dazu, dass Eve in der Basis sendet, in der sie gemessen hat, da sonst ihre gewonnen Information verloren gehen könnte. Für die Messung von Eves Photon durch Bob gelten die selben zusammenhänge wie zuvor bei
-Alice und Eve. Dies führt dazu, dass Eve, nach öffentlichem Abgleich der Basen zwischen Alice und Bob, $50\unit{\percent}$ des generierten geheimen Schlüssels kennen würde und weitere $25\unit{\percent}$ raten könnte. Durch Verwendung
-einer ausreichend langen Schlüsselsequenz pro Zeichen könnte trotzdem erreicht werden, dass die Nachricht relativ sicher bleibt, aber die informationstheoretische perfekte Sicherheit eines One-Time-Pad ginge verloren. Außerdem würde je länger
-die Schlüsselsequenzen gewählt wird das Verfahren deutlich langsamer werden.\\
-Um einen Abhörversuch von Eve erkennen zu können, vergleichen Alice und Bob einen Teil ihrer nach dem Abgleich der Basen übrig gebliebenen Bits über einen öffentlichen Kanal. Stimmen die Bits nicht überein, deutet dies auf Störungen während der
-Übertragung hin und ist damit ein Indiz für einen Abhörversuch, die Zahl dieser Bits ist $F$. Die für diesen Vergleich verwendeten Bits $S$ werden nicht im Schlüssel verwendet. Der Anteil der Fehlerhaften Bits ist dabei 
-die Quantum Bit Error Rate (QBER). Diese ist definiert über Gleichung \ref{eqn:QBER}.\\
+Um einen Abhörversuch von Eve erkennen zu können, vergleichen Alice und Bob einen Teil ihrer nach dem Basenabgleich übrig gebliebenen Bits über einen öffentlichen, authentifizierten Kanal.
+Die Anzahl der verglichenen Bits wird mit $S$ und die Anzahl der davon abweichenden Bitwerte mit $F$ bezeichnet. Die verglichenen Bits werden nicht im Schlüssel verwendet.
+Der Anteil der fehlerhaften Bits ist die Quantum Bit Error Rate (QBER):
 \begin{equation}
 	QBER = \frac{F}{S}
 \label{eqn:QBER}
 \end{equation}
-Im idealen Fall ohne Angreifer ist $QBER = 0$. Bei einem Angriff durch Eve ist $QBER = 0.25$ zu erwarten, da Eve in $50 \unit{\percent}$ der Fällen die selbe Basis wählt wie Alice und Bob würde in $50 \unit{\percent}$ dieser Fällen das richtige 
-Bit messen. Wenn QBER erheblich größer als null ist, ist dies ein Hinweis auf einen Angreifer oder eine signifikante Störung in der Leitung.
-~\\
-In realen Umsetzungen ist eine perfekte Einphotonenquelle schwer umzusetzen, weshalb Quellen verwendet werden, welche nur wenige Photonen senden. Typischer weise wird eine schwache kohärente Lichtquellen verwendet. Diese senden Poissonverteilte
-Zahlen an Photonen aus. Damit besteht die Chance mehrere Photonen auszusenden. Wenn eine Quelle verwendet wird, die potenziell mehrere Photonen pro Puls ermöglicht, ist der beschriebene Angriff mit einem Strahlteiler möglich. Um dieses Risiko
-zu vermeiden, können Decoyzustände eingesetzt werden. Die Pulse zur Schlüsselerzeugung werden mit einer bewusst höheren Intensität gesendet. Während die Decoys mit einer möglichst kleinen Intensität gesendet werden. Diese ausgesendete Intensität
-kann von Alice über einen öffentlichen Kanal an Bob übertragen werden. Bob kann die registrierten Pulse den Intensitätsklassen zuordnen und deren Detektionswahrscheinlichkeiten statistisch miteinander vergleichen. Wenn diese Intensität sich
-signifikant von der ausgesendeten Intensität unterscheidet, ist das ein starker Hinweis, eine unbeschädigte Leitung vorausgesetzt, auf einen Abhörversuch. Um den Untergrund beachten zu können, können zusätzlich Vakuumzustände in
-Sendungssequenzen gemessen werden. 
+Im idealen Fall ohne Angreifer ist $QBER = 0$. Bei einem Intercept-Resend-Angriff auf alle Photonen mit zufälliger Basiswahl ist im gesiebten Schlüssel im Mittel $QBER = 0.25$ zu erwarten:
+Eve wählt in $50\unit{\percent}$ der Fälle die falsche Basis. In diesen Fällen erhält Bob mit einer Wahrscheinlichkeit von $50\unit{\percent}$ einen falschen Bitwert.
+Damit ergibt sich $QBER = \tfrac{1}{2}\cdot\tfrac{1}{2}=\tfrac{1}{4}$. Wählt Eve die richtige Basis, erzeugt sie im idealen Fall keinen Fehler.
+Eine erhöhte QBER ist somit ein Hinweis auf einen Abhörversuch oder Störungen während der Übertragung.\\
+In realen Umsetzungen werden häufig schwache kohärente Laserpulse anstelle idealer Einphotonenquellen verwendet. Ihre Photonenzahl ist poissonverteilt,
+sodass einzelne Pulse trotz geringer mittlerer Intensität mehrere Photonen enthalten können. Dies ermöglicht einen Photon-Number-Splitting-Angriff (PNS-Angriff):
+Eve bestimmt die Photonenzahl, ohne die Polarisation zu verändern, und behält von einem Mehrphotonenpuls ein Photon zurück, während sie die übrigen an Bob weiterleitet.
+Nach dem öffentlichen Basenabgleich kann sie das gespeicherte Photon in der richtigen Basis messen und den entsprechenden Bitwert erfahren, ohne dadurch einen Fehler bei Bob zu erzeugen.
+Einphotonenpulse kann sie blockieren und diese Verluste unter geeigneten Bedingungen als gewöhnliche Kanalverluste verbergen.\\
+Um diesen Angriff einzuschränken und Eves Wissen über den Schlüssel abzuschätzen, werden zusätzlich Decoyzustände eingesetzt.
+Alice variiert dazu zufällig die mittlere Intensität der ausgesendeten Pulse: Neben den Signalpulsen zur Schlüsselerzeugung sendet sie schwächere Decoypulse und gegebenenfalls Vakuumpulse.
+Die Pulse unterscheiden sich dabei außer in ihrer Intensität nicht in weiteren Merkmalen, die Eve die Unterscheidung der Intensitätsklassen erlauben würden.
+Nach der Übertragung gibt Alice die verwendeten Intensitätsklassen über einen öffentlichen, authentifizierten Kanal bekannt.
+Alice und Bob vergleichen die Detektionswahrscheinlichkeiten und Fehlerraten dieser Klassen statistisch. Da die Klassen unterschiedliche Photonenzahlverteilungen besitzen,
+können sie daraus den Beitrag und die Fehlerrate der Einphotonenpulse abschätzen und begrenzen, wie viel Information Eve über den Schlüssel erhalten haben könnte.
+Die Vakuumpulse dienen zusätzlich zur Bestimmung von Hintergrundereignissen.
 
 \subsection{Nachträgliche Schlüsselaufbereitung}
-Nach dem ursprünglichen Basenabgleich erhalten Alice und Bob den gesiebten Schlüssel. Dieser Schlüssel kann noch Übertragungsfehler beinhalten oder teile des Schlüssels können einem Angreifer bekannt sein. Um sich dagegen abzusichern sind 
-weitere Schritte nötig. Dazu gehört ein Abgleichen der Parität von Blöcken des Schlüssels und das anwenden einer Hashfunktion. 
+Nach dem ursprünglichen Basenabgleich erhalten Alice und Bob den gesiebten Schlüssel. Dieser Schlüssel kann noch Übertragungsfehler beinhalten oder Teile des Schlüssels können einem Angreifer bekannt sein. Um sich dagegen abzusichern, sind
+weitere Schritte nötig. Dazu gehören Paritätsvergleiche von Schlüsselblöcken zur Fehlerkorrektur und die Anwendung einer Hashfunktion zur Verkürzung des Schlüssels und Verringerung von Eves Wissen darüber.
 
 \pagebreak
 

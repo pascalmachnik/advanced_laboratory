@@ -136,7 +136,7 @@ for label, bits in [("Klartext $m$", plain), ("Alice-Schlüssel $k_A$", key_a),
                     ("Entschlüsselt $m'$", decoded)]:
     otp_rows.append([label] + [r"\texttt{" + bits[i:i+5] + "}" for i in range(0, len(bits), 5)])
 table_file("table_message.tex", r"Ver- und Entschlüsselung von \enquote{ATOM} "
-           r"mit dem gesiebten Schlüssel als One-Time-Pad. Die Bitcodierung ist der Versuchsanleitung \cite{Anleitung_v29} entnommen.",
+           r"mit dem gesiebten Schlüssel als One-Time-Pad. Die Bitcodierung ist der Versuchsanleitung \cite{v29_Anleitung} entnommen.",
            "tab:v29-message", ["", *message], otp_rows)
 results["message"] = dict(plaintext=message, bits=plain, key=key_a, ciphertext=cipher, decrypted=recovered)
 (BUILD / "results.tex").write_text("\n".join(macros) + "\n", encoding="utf-8")

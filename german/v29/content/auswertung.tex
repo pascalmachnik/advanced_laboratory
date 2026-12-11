@@ -6,11 +6,11 @@
 Im Folgenden werden die in diesem Versuch aufgenommenen Messwerte
 aufgelistet und ausgewertet sowie die theoretischen Erwartungen bestimmt.
 
-\subsection{BB84 ohne Eve}
+\subsection{Schlüsselgeneration ohne Abhörversuch}
 \label{sec:v29-rot}
 
 Die Messdaten der Schlüsselübertragung mit dem BB84-Verfahren sind in
-\autoref{tab:v29-rot} dargestellt. 
+\autoref{tab:v29-rot} dargestellt.
 Die Spalten $A$ und $B$ enthalten die
 Zustände von Alice und Bob. Zuerst steht die Basis ($+$ oder $\times$),
 danach das Bit. Beispielsweise bedeutet $\mathord{\times}1$ das Bit~1
@@ -32,24 +32,24 @@ durch
 \end{equation*}
 
 gegeben. Die Anzahl falscher Bits unter diesen $S$ Ereignissen wird mit
-$F$ bezeichnet. Daraus wird die Quantenbitfehlerrate $Q = \tfrac{F}{S}$ berechnet.
-Ohne Eve und bei idealer Justage ist die theoretische Fehlerrate 
+$F$ bezeichnet. Daraus wird die Quantenbitfehlerrate $\mathrm{QBER}$ wie in Gleichung~\ref{eqn:QBER} berechnet.
+Ohne Eve und bei idealer Justage ist die theoretische Fehlerrate
 
 \begin{equation*}
-  Q_{\text{theo}} = \qty{0}{\percent}.
+  \mathrm{QBER}_{\text{theo}} = \qty{0}{\percent}.
 \end{equation*}
 
-Zur Auswertung werden alle gesiebten Werte verglichen. 
+Zur Auswertung werden alle gesiebten Werte verglichen.
 Es werden $S=\vRedMatched$ passende Basen und $F=\vRedErrors$ Fehler
-gezählt. Damit ergibt sich 
+gezählt. Damit ergibt sich
 
 \begin{equation*}
-  Q=\qty{0}{\percent}.
+  \mathrm{QBER}=\qty{0}{\percent}.
 \end{equation*}
 
 Der gesiebte Schlüssel lautet \texttt{\vKey}.
-Mit seinen ersten 20 Bits als One-Time-Pad wird die Nachricht \enquote{ATOM} verschlüsselt. Dazu wird die 
-Alphabet-Tabelle der Versuchsanleitung \cite{Anleitung_v29} verwendet, 
+Mit seinen ersten 20 Bits als One-Time-Pad wird die Nachricht \enquote{ATOM} verschlüsselt. Dazu wird die
+Alphabet-Tabelle der Versuchsanleitung \cite{v29_Anleitung} verwendet,
 die jedem Buchstaben einen 5-Bit-Code zuordnet.
 Für die Bitposition $i=1,\ldots,20$ bezeichnen $m_i$ das Klartextbit,
 $c_i$ das Chiffratbit und $m'_i$ das entschlüsselte Bit. Die Schlüsselbits
@@ -64,7 +64,7 @@ Mit der XOR-Verknüpfung $\oplus$ gilt
 
 \input{build/table_message.tex}
 
-\subsection{BB84 mit Eve}
+\subsection{Schlüsselgeneration mit Abhörversuch}
 \label{sec:v29-eve-rot}
 
 In diesem Versuchsteil hört Eve die Übertragung ab. Sie misst das von
@@ -76,22 +76,22 @@ Messbasis notiert wird. Die Messwerte sind in
 
 \input{build/table_eve_rot.tex}
 
-Theoretisch wird erwartet, dass durch Eves Abhören bei übereinstimmenden
+Wie in Abschnitt~\ref{sec:v29-theorie-eve} beschrieben, wird erwartet, dass durch Eves Abhören bei übereinstimmenden
 Basen von Alice und Bob für die
-Quantenbitfehlerrate 
+Quantenbitfehlerrate
 
 \begin{equation*}
-  Q_{\mathrm{theo}} = \qty{25}{\percent}
+  \mathrm{QBER}_{\mathrm{theo}} = \qty{25}{\percent}
 \end{equation*}
 
 gilt. Nach dem Basenvergleich verbleiben $S=\vRedEveMatched$ Bits.
 Davon sind $F=\vRedEveErrors$ Bits bei den Ereignissen 6, 7, 17, 22, 25
-und 33 falsch. Die Quantenbitfehlerrate $Q$ ergibt sich demnach zu
+und 33 falsch. Die Quantenbitfehlerrate $\mathrm{QBER}$ ergibt sich demnach zu
 \begin{equation*}
-  Q=\frac{\vRedEveErrors}{\vRedEveMatched}=\qty{25}{\percent}.
+  \mathrm{QBER}=\frac{\vRedEveErrors}{\vRedEveMatched}=\qty{25}{\percent}.
 \end{equation*}
 
-\subsection{BB84 ohne Eve und mit Decoy-Zuständen}
+\subsection{Schlüsselgeneration ohne Abhörversuch mit Decoy-Erweiterung}
 \label{sec:v29-zweifarbig}
 
 In diesem Versuchsteil werden rotes und grünes Licht zur Übertragung
@@ -99,23 +99,24 @@ verwendet. Die Codierung umfasst Trit-Zustände mit den Werten 0, 1 und 2
 sowie Decoy-Zustände. Die Notation in den Spalten für Alice und Bob wird
 daher um die Farbe ergänzt. Dabei stehen $r$ für rotes und $g$ für grünes
 Licht. Die Zuordnung der Codierungen zu den jeweiligen Zuständen ist in
-\autoref{tab:v29-kodierung} angegeben. Die Messwerte sind in
+\autoref{fig:Kodierung_zwei_Laser} angegeben. Die Messwerte sind in
 \autoref{tab:v29-zweifarbig} dargestellt.
 
 \input{build/table_zweifarbig.tex}
 
 Unter den $S$ Ereignissen mit passenden Basen werden die Anzahl $D$ der
 Decoys und die Anzahl $F$ der Fehler zwischen gültigen Trits getrennt
-gezählt. Für die Fehlerrate $Q$ und dem Decoy-Anteil $f_D$ gilt daher 
-\begin{equation*}
-  Q=\frac{F}{S-D},\qquad f_D=\frac{D}{S}.
-\end{equation*}
+gezählt. Für die Fehlerrate $\mathrm{QBER}$ und den Decoy-Anteil $f_D$ gilt daher
+\begin{equation}
+  \mathrm{QBER}=\frac{F}{S-D},\qquad f_D=\frac{D}{S}.
+  \label{eq:v29-decoys}
+\end{equation}
 
 Ohne Eve werden im idealen Aufbau weder Fehler noch Decoys erwartet.
 Gemessen werden $S=\vColourMatched$ passende Basen, kein Fehler und kein
-Decoy. Die Fehlerrate $Q$ und der Decoy-Anteil betragen jeweils $\qty{0}{\percent}$.
+Decoy. Die Fehlerrate $\mathrm{QBER}$ und der Decoy-Anteil betragen jeweils $\qty{0}{\percent}$.
 
-\subsection{BB84 mit Eve und mit Decoy-Zuständen}
+\subsection{Schlüsselgeneration mit Abhörversuch und Decoy-Erweiterung}
 \label{sec:v29-eve-zweifarbig}
 
 Auch in diesem Versuchsteil hört Eve die Übertragung ab. Daher wird
@@ -125,22 +126,29 @@ Messbasis notiert wird. Die Messergebnisse sind in
 
 \input{build/table_eve_zweifarbig.tex}
 
-Bei gleichverteilten Trits und einem idealen Abhörangriff werden für die
-theoretische Fehlerrate $Q_{\mathrm{theo}}$ und den theoretischen
-Decoy-Anteil $f_{D,\mathrm{theo}}$ die Werte
+Bei gleichverteilten Trits und einem idealen Abhörangriff wählt Eve in der Hälfte der Fälle die falsche Basis.
+Dann erhält Bob nach dem Basenabgleich mit Wahrscheinlichkeit $\tfrac{1}{2}$ einen gegenüber Alice veränderten Bitwert.
+Insgesamt beträgt die Wahrscheinlichkeit dafür somit $\tfrac{1}{4}$.
+Bei einem Drittel der Trits führt dieser veränderte Bitwert zu einem Decoyzustand, bei den übrigen zwei Dritteln zu einem gewöhnlichen Fehler.
+Der theoretische Decoy-Anteil ergibt sich daher zu
 \begin{equation*}
-  Q_{\mathrm{theo}}\approx\qty{18.2}{\percent},\qquad
-  f_{D,\mathrm{theo}}\approx\qty{8.3}{\percent}
+  f_{D,\mathrm{theo}}=\frac{1}{3}\cdot\frac{1}{4}
+    =\frac{1}{12}\approx\qty{8.3}{\percent}.
+\end{equation*}
+Für die QBER wird der Anteil gewöhnlicher Fehler auf die verbleibenden Ereignisse nach Ausschluss der Decoys bezogen. Damit gilt
+\begin{equation*}
+  \mathrm{QBER}_{\mathrm{theo}}
+    =\frac{\frac{2}{3}\cdot\frac{1}{4}}{1-\frac{1}{12}}
+    =\frac{2}{11}\approx\qty{18.2}{\percent}.
   \label{eq:v29-ternary-expectation}
 \end{equation*}
-erwartet.
 
 Gemessen werden $S=\vColourEveMatched$ Ereignisse mit passenden Basen,
 $F=\vColourEveErrors$ gewöhnliche Fehler und $D=\vColourEveDecoys$
 Decoy-Zustände. Nach \autoref{eq:v29-decoys} ergeben sich die gemessene
-Fehlerrate $Q$ und der Decoy-Anteil $f_D$ zu
+Fehlerrate $\mathrm{QBER}$ und der Decoy-Anteil $f_D$ zu
 \begin{equation*}
-  Q=\frac{\vColourEveErrors}{\vColourEveMatched-\vColourEveDecoys}
+  \mathrm{QBER}=\frac{\vColourEveErrors}{\vColourEveMatched-\vColourEveDecoys}
     =\vColourEveQber,\qquad
   f_D=\frac{\vColourEveDecoys}{\vColourEveMatched}
     =\vColourEveDecoyFraction.
