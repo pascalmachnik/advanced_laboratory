@@ -1531,3 +1531,237 @@ ax.set_title("Unknown source")
 ax.legend()
 
 fig.savefig("build/Unknown_peaks.pdf")
+
+
+
+#Aktivität bestimmen
+
+#Gauß-Fits der unbekannten Quelle
+
+fit_Ergebnisse_unknown = []
+
+peaks = peaks_plot
+
+fig, ax = plt.subplots(1, 1, layout="constrained")
+
+ax.plot(
+    Energien_unknown,
+    Kanal,
+    "k.",
+    markersize=2,
+    label="Measured spectrum"
+)
+
+for i, peak in enumerate(peaks):
+
+    half_window = 30
+
+    left = max(0, peak - half_window)
+    right = min(len(Kanal) - 1, peak + half_window)
+
+    if i > 0:
+        left = max(left, (peaks[i-1] + peak) // 2)
+
+    if i < len(peaks) - 1:
+        right = min(right, (peak + peaks[i+1]) // 2)
+
+    x_data = np.arange(left, right + 1)
+    y_data = Kanal[left:right+1]
+
+    p0 = [
+        max(y_data) - min(y_data),
+        peak,
+        3
+    ]
+
+    popt, pcov = curve_fit(
+        gaussian,
+        x_data,
+        y_data,
+        p0=p0,
+        bounds=(
+            [0, left, 0.1],
+            [np.inf, right, np.inf]
+        ),
+        maxfev=10000
+    )
+
+    A, mu, sigma = popt
+
+  
+    area = A * sigma * np.sqrt(2 * np.pi)
+
+    area_error = np.sqrt(max(
+        2 * np.pi * (
+            sigma**2 * pcov[0, 0]
+            + A**2 * pcov[2, 2]
+            + 2 * A * sigma * pcov[0, 2]
+        ), 0
+    ))
+
+    energy = a * mu + b
+
+    energy_error = np.sqrt(
+        mu**2 * covariance[0, 0]
+        + covariance[1, 1]
+        + 2 * mu * covariance[0, 1]
+        + a**2 * pcov[1, 1]
+    )
+
+    fit_Ergebnisse_unknown.append({
+        "channel": mu,
+        "energy": energy,
+        "energy_error": energy_error,
+        "sigma": sigma,
+        "FWHM": 2.355 * sigma,
+        "area": area,
+        "area_error": area_error,
+        "A": A,
+        "left": left,
+        "right": right
+    })
+
+    x_fit = np.linspace(left, right, 500)
+
+    ax.plot(
+        a * x_fit + b,
+        gaussian(x_fit, *popt),
+        "r-"
+    )
+
+
+ax.set_xlabel("Energy (keV)")
+ax.set_ylabel("Counts")
+ax.legend()
+
+fig.savefig("build/Unknown_gaussian_fits.pdf")
+
+
+print("\nGauß-Fits der unbekannten Quelle")
+print("-" * 80)
+
+for r in fit_Ergebnisse_unknown:
+    print(
+        f"Energie: {r['energy']:.2f} ± "
+        f"{r['energy_error']:.2f} keV | "
+        f"Fläche: {r['area']:.1f} ± "
+        f"{r['area_error']:.1f} Counts"
+    )
+
+
+#Aktivität aus Fits berechnen
+
+
+Isotope_unknown = {
+
+    "Pb-214": [
+        (242.00, 0.07268),
+        (295.22, 0.18414),
+        (351.93, 0.35600)
+    ],
+
+    "Bi-214": [
+        (609.31, 0.4549),
+        (665.45, 0.01520),
+        (768.36, 0.04892)
+    ],
+
+    "Ra-226": [
+        (186.21, 0.0359)
+    ],
+}
+
+Aktivitaeten_unknown = {}
+
+print("\nAktivitaetsbestimmung unbekannte Quelle")
+print("=" * 90)
+
+for isotop, linien in Isotope_unknown.items():
+
+    aktivitaeten = []
+    aktivitaeten_errors = []
+
+    print(f"\n{isotop}")
+    print("-" * 90)
+
+    for E_gamma, I_gamma in linien:
+
+        abstaende = np.array([
+            abs(r["energy"] - E_gamma)
+            for r in fit_Ergebnisse_unknown
+        ])
+
+        peak_index = np.argmin(abstaende)
+
+        if abstaende[peak_index] > 5:
+            print(f"Kein passender Peak bei {E_gamma} keV")
+            continue
+
+        r = fit_Ergebnisse_unknown[peak_index]
+
+        N = r["area"]
+        N_error = r["area_error"]
+
+        epsilon = detektionseffizienz(E_gamma)
+
+        epsilon_error = detektionseffizienz_fehler(E_gamma)
+
+        A_iso = N / (
+            Messzeit
+            * I_gamma
+            * epsilon
+            * Omega_rel
+        )
+
+        A_iso_error = A_iso * np.sqrt(
+            (N_error / N)**2
+            + (epsilon_error / epsilon)**2
+        )
+
+        aktivitaeten.append(A_iso)
+        aktivitaeten_errors.append(A_iso_error)
+
+        print(
+            f"E_gamma = {E_gamma:7.2f} keV | "
+            f"N = {N:10.1f} +/- {N_error:7.1f} | "
+            f"Effizienz = {epsilon:.5f} | "
+            f"A = {A_iso:9.2f} +/- "
+            f"{A_iso_error:.2f} Bq"
+        )
+
+    if len(aktivitaeten) == 0:
+        continue
+
+    aktivitaeten = np.array(aktivitaeten)
+    aktivitaeten_errors = np.array(aktivitaeten_errors)
+
+    gewichte = 1 / aktivitaeten_errors**2
+
+    A_mittel = np.sum(
+        gewichte * aktivitaeten
+    ) / np.sum(gewichte)
+
+    A_mittel_error = np.sqrt(
+        1 / np.sum(gewichte)
+    )
+
+    Aktivitaeten_unknown[isotop] = (
+        A_mittel,
+        A_mittel_error
+    )
+
+    print("\nGewichtete mittlere Aktivitaet:")
+    print(
+        f"A({isotop}) = "
+        f"{A_mittel:.2f} +/- "
+        f"{A_mittel_error:.2f} Bq"
+    )
+
+print("\nZusammenfassung")
+print("=" * 60)
+
+for isotop, (A, A_error) in Aktivitaeten_unknown.items():
+
+    print(
+        f"{isotop}: {A:.2f} +/- {A_error:.2f} Bq"
+    )

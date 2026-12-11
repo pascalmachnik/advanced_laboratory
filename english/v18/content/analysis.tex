@@ -199,7 +199,7 @@ The for the Compton edge relevant part of the spectrum is plotted with the fit f
 \begin{equation}
 	f(E)=
 	\begin{cases}
-		N \cdot \left(2 + \left(\frac{E}{E_{gamma} - E}\right)^2\left(\frac{1}{\epsilon} + \frac{E_{gamma} - E}{E_{gamma}} - \frac{2(E_{gamma} - E)}{E}\right)\right) + c,
+		N \cdot \left(2 + \left(\frac{E}{E_{\gamma} - E}\right)^2\left(\frac{1}{\epsilon} + \frac{E_{\gamma} - E}{E_{\gamma}} - \frac{2(E_{\gamma} - E)}{\epsilon E}\right)\right) + c,
 		& 0<E<E_{edge} \\[6pt]
 		c,
 		& E\geq E_{\mathrm{edge}}
@@ -328,6 +328,12 @@ in table \ref{tab:Ba133_Aktivität}.
 \end{table}
 The activity calculated for the peak at $160.62 \unit{\kilo\electronvolt}$ is disregarded as an outlier in the following. With the remaining peaks the activity of the Ba-133 source is calculated to be $703 \pm 6 \unit{\becquerel}$.
 
+
+
+
+
+
+
 \subsection{Unknown source}
 For this part of the experiment the spectrum of an unknown source was measured. The measured spectrum is displayed in \ref{fig:spectrum_unknown_spectrum} with the channels already converted to energies and the found peaks marked. The energies
 of these peaks are listed in \ref{tab:unknown_peaks}. These peaks are consisted with a mix of Uranium-238 and its decay products and Uranium-235. 
@@ -364,6 +370,92 @@ LNHB_Bi214,LNHB_Ra226,LNHB_U235}.}
 	\bottomrule
   \end{tblr}
 \end{table}
+In figure \ref{fig:Unknown_gaussian_fits} the peaks are fitted with Gaussians. These Gaussians lead to the peak energies and peak areas listed in \ref{tab:unknown_peaks_gaussian}.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/Unknown_peaks.pdf}
+    \caption{Spectrum of the unknown source with the peaks used in the following fitted with Gaussians and the channels converted to energies.}
+    \label{fig:Unknown_gaussian_fits}
+\end{figure}
+
+
+\begin{table}
+  \centering
+  \caption{Energies of peaks detected $E$ in the unknown source found with the Gaussian fits shown in figure \ref{fig:Unknown_gaussian_fits} and there areas $a$ matched with energies of gamma emissions of different nuclides 
+  \cite{LNHB_Th234,LNHB_Pb214,LNHB_Bi214,LNHB_Ra226,LNHB_U235}.}
+  \label{tab:unknown_peaks_gaussian}
+  \begin{tblr}{
+    colspec = {Q[c,wd=3cm] Q[c,wd=3cm] c S[table-format=4.4]},
+    row{1} = {guard, mode=math},
+    }
+    \toprule
+    E \, [\unit{\kilo\electronvolt}] & a [Counts] & Nuklid & Literature values \, [\unit{\kilo\electronvolt}]\\
+    \midrule
+	 63.77 $\pm$ 0.31 & 12034.4 $\pm$  1174.1 & {$^{234}\mathrm{Th}$} &  63.30		\\
+	 76.49 $\pm$ 0.25 & 15411.2 $\pm$   881.5 & {$^{214}\mathrm{Pb}$} &  77.11      \\
+	 92.38 $\pm$ 0.24 & 13028.6 $\pm$   729.2 & {$^{234}\mathrm{Th}$} &  92.38      \\
+	112.97 $\pm$ 2.92 & 28555.5 $\pm$ 12294.8 &  {$^{235}\mathrm{U}$} & 109.19      \\
+	143.90 $\pm$ 0.32 & 15730.0 $\pm$  2001.2 &  {$^{235}\mathrm{U}$} & 143.77      \\
+	185.95 $\pm$ 0.17 &  9123.8 $\pm$   409.3 & {$^{226}\mathrm{Ra}$} & 186.21      \\
+	241.94 $\pm$ 0.15 &  6376.3 $\pm$   275.7 & {$^{214}\mathrm{Pb}$} & 242.00      \\
+	295.14 $\pm$ 0.12 &  9383.0 $\pm$   186.9 & {$^{214}\mathrm{Pb}$} & 295.22      \\
+	351.81 $\pm$ 0.11 & 14175.2 $\pm$   155.8 & {$^{214}\mathrm{Pb}$} & 351.93      \\
+	609.01 $\pm$ 0.16 & 10206.5 $\pm$    98.2 & {$^{214}\mathrm{Bi}$} & 609.31      \\
+	665.27 $\pm$ 0.21 &   879.3 $\pm$    42.3 & {$^{214}\mathrm{Bi}$} & 665.45      \\
+	767.91 $\pm$ 0.23 &  1363.1 $\pm$    37.1 & {$^{214}\mathrm{Bi}$} & 768.36      \\
+	\bottomrule
+  \end{tblr}
+\end{table}
+
+From these areas the activity is calculated for each isotope with a peak above $150 \unit{\kilo\electronvolt}$ using equation \ref{eqn:Aktivität}. This is done because the detection efficiency under $150 \unit{\kilo\electronvolt}$ is unreliable
+as stated in the manual \cite{Versuchsanleitung_v18}. The found activities for each every peak are listed in \ref{tab:Aktivitäten_unkown}. 
+For Isotopes with multiple found peaks the weighted average is taken. The activities of all found Isotopes are listed in \ref{tab:Aktivitäten_unkown_Isotope}.
+
+\begin{table}
+  \centering
+  \caption{Energies of peaks detected $E$ in the unknown source found with the Gaussian fits shown in figure \ref{fig:Unknown_gaussian_fits} and there calculated activities matched with energies of gamma emissions of different nuclides 
+  \cite{LNHB_Th234,LNHB_Pb214,LNHB_Bi214,LNHB_Ra226,LNHB_U235}.}
+  \label{tab:Aktivitäten_unkown}
+  \begin{tblr}{
+    colspec = {Q[c,wd=3cm] Q[c,wd=3cm] c S[table-format=4.4]},
+    row{1} = {guard, mode=math},
+    }
+    \toprule
+    E \, [\unit{\kilo\electronvolt}] & A [\unit{\becquerel}] & Nuklid & Literature values \, [\unit{\kilo\electronvolt}]\\
+    \midrule
+	185.95 $\pm$ 0.17 &  4400 $\pm$   230 & {$^{226}\mathrm{Ra}$} & 186.21      \\
+	241.94 $\pm$ 0.15 &  2000 $\pm$    90 & {$^{214}\mathrm{Pb}$} & 242.00      \\
+	295.14 $\pm$ 0.12 &  1400 $\pm$    34 & {$^{214}\mathrm{Pb}$} & 295.22      \\
+	351.81 $\pm$ 0.11 &  1304 $\pm$    21 & {$^{214}\mathrm{Pb}$} & 351.93      \\
+	609.01 $\pm$ 0.16 &  1272 $\pm$    27 & {$^{214}\mathrm{Bi}$} & 609.31      \\
+	665.27 $\pm$ 0.21 &  3600 $\pm$   188 & {$^{214}\mathrm{Bi}$} & 665.45      \\
+	767.91 $\pm$ 0.23 &  1990 $\pm$    70 & {$^{214}\mathrm{Bi}$} & 768.36      \\
+	\bottomrule
+  \end{tblr}
+\end{table}
+
+
+\begin{table}
+  \centering
+  \caption{Activity for the found Isotopes calculated using weighted averages.}
+  \label{tab:Aktivitäten_unkown_Isotope}
+  \begin{tblr}{
+    colspec = {Q[c,wd=3cm] c},
+    row{1} = {guard, mode=math},
+    }
+    \toprule
+    A [\unit{\becquerel}] & Nuklid \\
+    \midrule
+	1354 $\pm$  18  & {$^{226}\mathrm{Pb}$}      \\
+	1396 $\pm$  25  & {$^{214}\mathrm{Bi}$}      \\
+	4400 $\pm$ 230  & {$^{214}\mathrm{Ra}$}      \\
+	\bottomrule
+  \end{tblr}
+\end{table}
+\pagebreak
+
+
+
 
 
 % templates
